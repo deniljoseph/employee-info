@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Information Form</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:#f4f5f7; margin:0; padding:2rem 1rem; }
+  .card { max-width:640px; margin:0 auto; background:#fff; border-radius:12px; padding:2rem; box-shadow:0 1px 4px rgba(0,0,0,0.08); }
+  h1 { font-size:1.4rem; margin-bottom:0.25rem; }
+  p.sub { color:#666; margin-top:0; margin-bottom:1.5rem; font-size:0.9rem; }
+  label { display:block; font-weight:600; font-size:0.85rem; margin:1rem 0 0.3rem; color:#222; }
+  input, select, textarea {
+    width:100%; padding:0.6rem 0.7rem; border:1px solid #d0d3d8; border-radius:8px;
+    font-size:0.95rem; box-sizing:border-box; font-family:inherit;
+  }
+  textarea { resize:vertical; min-height:70px; }
+  button {
+    margin-top:1.75rem; width:100%; padding:0.8rem; background:#2f6feb; color:#fff;
+    border:none; border-radius:8px; font-size:1rem; font-weight:600; cursor:pointer;
+  }
+  button:hover { background:#255bc4; }
+  .required::after { content:" *"; color:#d33; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Employee Information Form</h1>
+  <p class="sub">Please fill in your details accurately. Fields marked * are required.</p>
+  <form action="/submit" method="post">
+    <label class="required" for="first_name">First Name</label>
+    <input type="text" id="first_name" name="first_name" required>
+
+    <label class="required" for="last_name">Last Name</label>
+    <input type="text" id="last_name" name="last_name" required>
+
+    <label class="required" for="dob">Date of Birth</label>
+    <input type="date" id="dob" name="dob" required>
+
+    <label class="required" for="nationality">Nationality</label>
+    <input type="text" id="nationality" name="nationality" required>
+
+    <label for="blood_group">Blood Group</label>
+    <select id="blood_group" name="blood_group">
+      <option value="">Select</option>
+      <option>A+</option><option>A-</option>
+      <option>B+</option><option>B-</option>
+      <option>AB+</option><option>AB-</option>
+      <option>O+</option><option>O-</option>
+      <option>Unknown</option>
+    </select>
+
+    <label class="required" for="marital_status">Marital Status</label>
+    <select id="marital_status" name="marital_status" required>
+      <option value="">Select</option>
+      <option>Single</option>
+      <option>Married</option>
+      <option>Divorced</option>
+      <option>Widowed</option>
+    </select>
+
+    <label class="required" for="personal_email">Personal Email Address</label>
+    <input type="email" id="personal_email" name="personal_email" required>
+
+    <label class="required" for="mobile_uae">Mobile Number (UAE)</label>
+    <input type="tel" id="mobile_uae" name="mobile_uae" placeholder="+9715XXXXXXXX" pattern="\+971[0-9]{8,9}" required>
+
+    <label for="whatsapp_number">WhatsApp Number</label>
+    <input type="tel" id="whatsapp_number" name="whatsapp_number" placeholder="+9715XXXXXXXX">
+
+    <label class="required" for="mobile_home_country">Mobile Number (Home Country)</label>
+    <input type="tel" id="mobile_home_country" name="mobile_home_country" placeholder="+91XXXXXXXXXX" required>
+
+    <label class="required" for="home_address">Home Country Residential Address (with Post code / Zip)</label>
+    <textarea id="home_address" name="home_address" required></textarea>
+
+    <label class="required" for="emergency_contact_number">Emergency Contact Number (Family / Relative)</label>
+    <input type="tel" id="emergency_contact_number" name="emergency_contact_number" required>
+
+    <label class="required" for="emergency_contact_relation">Emergency Contact Relation</label>
+    <input type="text" id="emergency_contact_relation" name="emergency_contact_relation" placeholder="e.g. Father, Spouse, Sibling" required>
+
+    <button type="submit">Submit</button>
+  </form>
+</div>
+</body>
+</html>
